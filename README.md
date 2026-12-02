@@ -24,6 +24,13 @@ Currently in active development.
 - REST API foundation
 - Health-check endpoint
 - Interactive API documentation
+- CSV, Excel, and JSON dataset ingestion
+- Automated dataset profiling
+- Missing value and duplicate detection
+- Column-level data type identification
+- File format and size validation
+- Automated API integration testing with Pytest
+
 
 ### Planned Features
 
@@ -74,7 +81,7 @@ http://127.0.0.1:8000/docs
 ## Development Roadmap
 
 - [x] Project foundation
-- [ ] Data ingestion
+- [x] Data ingestion
 - [ ] Data cleaning
 - [ ] Analytics and visualization
 - [ ] Local LLM integration
@@ -88,3 +95,14 @@ http://127.0.0.1:8000/docs
 ## License
 
 MIT License
+
+## Testing
+
+Run the automated test suite:
+
+```bash
+python -m pytest -v
+```
+
+The test suite validates dataset ingestion, profiling,
+file validation, error handling, and API health.
