@@ -1,14 +1,16 @@
 from fastapi import FastAPI
 
 app = FastAPI(
-    title="Agentic AI Research Platform",
-    description="Multi-agent research and document analysis platform",
+    title="DataForge",
+    description="Privacy-first Agentic AI and Data Intelligence Platform",
     version="0.1.0"
 )
 
+
 @app.get("/")
 def root():
-    return {"message": "Agentic AI Research Platform"}
+    return {"message": "Welcome to DataForge"}
+
 
 @app.get("/health")
 def health_check():

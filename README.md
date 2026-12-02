@@ -1,48 +1,57 @@
-# Agentic AI Research Platform
+# DataForge
 
-An agentic AI platform designed to automate document retrieval, research, analysis, and evidence-backed report generation through coordinated AI agents.
+**Raw data. Refined intelligence.**
 
-## Project Status
+DataForge is an open-source, privacy-first data intelligence
+platform designed to transform raw datasets into actionable
+insights through automated analytics, machine learning, and
+agentic AI.
+
+## Project Overview
+
+DataForge aims to simplify data analysis by combining
+traditional computational tools with intelligent AI agents.
+The platform is designed to run locally, prioritizing data
+privacy and eliminating recurring API costs.
+
+## Development Status
 
 Currently in active development.
 
-## Implemented Features
+### Implemented Features
 
 - FastAPI backend
-- REST API endpoints
-- Server health monitoring endpoint
+- REST API foundation
+- Health-check endpoint
 - Interactive API documentation
 
-## Planned Features
+### Planned Features
 
-- Multi-agent orchestration using LangGraph
-- Retrieval-Augmented Generation (RAG)
-- Document ingestion and semantic search
-- PostgreSQL and pgvector integration
-- Automated AI evaluation and testing
-- Docker containerization and cloud deployment
+- CSV, Excel, and JSON dataset ingestion
+- Automated data profiling and cleaning
+- Statistical analysis and anomaly detection
+- Interactive data visualizations
+- Natural language data exploration
+- Multi-agent AI orchestration
+- Automated machine learning and model evaluation
+- Downloadable analytical reports
+- Local LLM inference
 
 ## Technology Stack
 
-### Current
-- Python
-- FastAPI
-- Uvicorn
-
-### Planned
-- LangChain
-- LangGraph
-- Gemini API
-- PostgreSQL
-- pgvector
-- Pandas
-- NumPy
-- Pytest
-- LangSmith
-- Docker
-- GitHub Actions
-- AWS
-- Streamlit
+| Component | Technology | Status |
+|---|---|---|
+| Backend | Python, FastAPI | Implemented |
+| Data Processing | Pandas, NumPy | Planned |
+| Machine Learning | Scikit-learn | Planned |
+| AI Integration | Ollama, LangChain | Planned |
+| Agent Orchestration | LangGraph | Planned |
+| Database | PostgreSQL | Planned |
+| Visualization | Plotly | Planned |
+| Frontend | React, TypeScript | Planned |
+| Testing | Pytest | Planned |
+| Containerization | Docker | Planned |
+| CI/CD | GitHub Actions | Planned |
 
 ## Getting Started
 
@@ -58,15 +67,24 @@ Start the backend:
 uvicorn app.main:app --reload
 ```
 
-## API Endpoints
+Access the API documentation at:
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | / | Application information |
-| GET | /health | Server health check |
-| GET | /docs | Interactive API documentation |
+http://127.0.0.1:8000/docs
+
+## Development Roadmap
+
+- [x] Project foundation
+- [ ] Data ingestion
+- [ ] Data cleaning
+- [ ] Analytics and visualization
+- [ ] Local LLM integration
+- [ ] Agent orchestration
+- [ ] Machine learning
+- [ ] Database integration
+- [ ] Frontend development
+- [ ] Testing and deployment
+- [ ] Product release
 
 ## License
 
 MIT License
-
