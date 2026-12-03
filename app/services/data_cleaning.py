@@ -1,5 +1,5 @@
 import pandas as pd
-
+from app.services.data_ingestion import profile_dataset
 
 def remove_duplicates(df: pd.DataFrame) -> pd.DataFrame:
     return df.drop_duplicates().reset_index(drop=True)
@@ -103,3 +103,25 @@ def clean_dataset(
     )
 
     return cleaned_df
+
+def generate_cleaning_report(
+    original: pd.DataFrame,
+    cleaned: pd.DataFrame
+) -> dict:
+
+    before = profile_dataset(original)
+    after = profile_dataset(cleaned)
+
+    return {
+        "before": before,
+        "after": after,
+        "changes": {
+            "rows_removed": before["rows"] - after["rows"],
+            "missing_values_reduced": (
+                before["missing_values"] - after["missing_values"]
+            ),
+            "duplicate_rows_reduced": (
+                before["duplicate_rows"] - after["duplicate_rows"]
+            )
+        }
+    }

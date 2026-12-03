@@ -30,6 +30,14 @@ Currently in active development.
 - Column-level data type identification
 - File format and size validation
 - Automated API integration testing with Pytest
+- Configurable data cleaning pipeline
+- Duplicate record removal
+- Mean, median, and mode imputation
+- Column name standardization
+- Whitespace normalization
+- Before-and-after data cleaning reports
+- Cleaned dataset export in CSV format
+- 19 automated unit and API integration tests
 
 
 ### Planned Features
@@ -82,7 +90,7 @@ http://127.0.0.1:8000/docs
 
 - [x] Project foundation
 - [x] Data ingestion
-- [ ] Data cleaning
+- [x] Data cleaning
 - [ ] Analytics and visualization
 - [ ] Local LLM integration
 - [ ] Agent orchestration
