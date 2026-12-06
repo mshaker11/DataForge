@@ -1,8 +1,21 @@
 import pandas as pd
 import numpy as np
 
+
 def descriptive_statistics(df: pd.DataFrame) -> dict:
     numeric_df = df.select_dtypes(include="number")
+
+    if numeric_df.empty:
+        return {}
+
+    stats = numeric_df.describe().T
+    stats = stats.rename(columns={"50%": "median"})
+
+    return stats.astype(object).where(
+        pd.notna(stats), None
+    ).to_dict(orient="index")
+
+
 def categorical_analysis(df: pd.DataFrame) -> dict:
     categorical_df = df.select_dtypes(
         include=["object", "string", "category", "bool"]
@@ -24,15 +37,6 @@ def categorical_analysis(df: pd.DataFrame) -> dict:
         }
 
     return results
-    if numeric_df.empty:
-        return {}
-
-    stats = numeric_df.describe().T
-    stats = stats.rename(columns={"50%": "median"})
-
-    return stats.astype(object).where(
-        pd.notna(stats), None
-    ).to_dict(orient="index")
 
 
 def correlation_analysis(df: pd.DataFrame) -> dict:
@@ -82,6 +86,7 @@ def detect_outliers(df: pd.DataFrame) -> dict:
 
     return results
 
+
 def group_aggregation(
     df: pd.DataFrame,
     group_column: str,
@@ -115,6 +120,7 @@ def group_aggregation(
     return grouped.astype(object).where(
         pd.notna(grouped), None
     ).to_dict(orient="records")
+
 
 def distribution_analysis(
     df: pd.DataFrame,
