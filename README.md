@@ -38,6 +38,16 @@ Currently in active development.
 - Before-and-after data cleaning reports
 - Cleaned dataset export in CSV format
 - 19 automated unit and API integration tests
+- Descriptive statistics for numerical columns
+- Categorical frequency analysis
+- Pearson correlation analysis
+- IQR-based outlier detection
+- Configurable grouping and aggregation
+- Distribution analysis, including skewness and kurtosis
+- Histograms
+- Scatter plots
+- Correlation heatmaps
+- Structured chart data for frontend integration
 
 
 ### Planned Features
@@ -91,7 +101,9 @@ http://127.0.0.1:8000/docs
 - [x] Project foundation
 - [x] Data ingestion
 - [x] Data cleaning
-- [ ] Analytics and visualization
+- [x] Data cleaning
+- [x] Data cleaning
+- [x] Analytics and visualization
 - [ ] Local LLM integration
 - [ ] Agent orchestration
 - [ ] Machine learning

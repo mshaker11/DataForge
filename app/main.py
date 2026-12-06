@@ -7,6 +7,21 @@ from app.services.data_cleaning import (
     generate_cleaning_report
 )
 
+from app.services.data_analytics import (
+    descriptive_statistics,
+    categorical_analysis,
+    correlation_analysis,
+    detect_outliers,
+    distribution_analysis,
+    group_aggregation
+)
+
+from app.services.data_visualization import (
+    generate_bar_chart,
+    generate_histogram,
+    generate_scatter_plot,
+    generate_correlation_heatmap
+)
 app = FastAPI(
     title="DataForge",
     description="Privacy-first Agentic AI and Data Intelligence Platform",
@@ -165,4 +180,131 @@ def export_dataset(
 
     finally:
         file.file.close()
-        
+
+@app.post("/datasets/analyze")
+async def analyze_dataset(file: UploadFile = File(...)):
+
+    content = await file.read(10 * 1024 * 1024 + 1)
+
+    if not content:
+        raise HTTPException(
+            status_code=400,
+            detail="File is empty."
+        )
+
+    if len(content) > 10 * 1024 * 1024:
+        raise HTTPException(
+            status_code=413,
+            detail="File exceeds the 10 MB limit."
+        )
+
+    try:
+        df = load_dataset(file.filename, content)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+    return {
+        "filename": file.filename,
+        "analysis": {
+            "descriptive_statistics": descriptive_statistics(df),
+            "categorical_analysis": categorical_analysis(df),
+            "correlations": correlation_analysis(df),
+            "outliers": detect_outliers(df),
+            "distributions": distribution_analysis(df)
+        }
+    }
+@app.post("/datasets/aggregate")
+async def aggregate_dataset(
+    file: UploadFile = File(...),
+    group_column: str = Form(...),
+    value_column: str = Form(...),
+    aggregation: str = Form("mean")
+):
+    content = await file.read(10 * 1024 * 1024 + 1)
+
+    if not content:
+        raise HTTPException(
+            status_code=400,
+            detail="File is empty."
+        )
+
+    if len(content) > 10 * 1024 * 1024:
+        raise HTTPException(
+            status_code=413,
+            detail="File exceeds the 10 MB limit."
+        )
+
+    try:
+        df = load_dataset(file.filename, content)
+
+        results = group_aggregation(
+            df,
+            group_column,
+            value_column,
+            aggregation
+        )
+
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+    return {
+        "filename": file.filename,
+        "group_column": group_column,
+        "value_column": value_column,
+        "aggregation": aggregation,
+        "results": results
+    }
+@app.post("/datasets/visualize")
+async def visualize_dataset(
+    file: UploadFile = File(...),
+    chart_type: str = Form(...),
+    x_column: str = Form(""),
+    y_column: str = Form(""),
+    aggregation: str = Form("mean"),
+    bins: int = Form(10)
+):
+    content = await file.read(10 * 1024 * 1024 + 1)
+
+    if not content:
+        raise HTTPException(
+            status_code=400,
+            detail="File is empty."
+        )
+
+    if len(content) > 10 * 1024 * 1024:
+        raise HTTPException(
+            status_code=413,
+            detail="File exceeds the 10 MB limit."
+        )
+
+    try:
+        df = load_dataset(file.filename, content)
+
+        if chart_type == "bar":
+            chart = generate_bar_chart(
+                df, x_column, y_column, aggregation
+            )
+
+        elif chart_type == "histogram":
+            chart = generate_histogram(
+                df, x_column, bins
+            )
+
+        elif chart_type == "scatter":
+            chart = generate_scatter_plot(
+                df, x_column, y_column
+            )
+
+        elif chart_type == "heatmap":
+            chart = generate_correlation_heatmap(df)
+
+        else:
+            raise ValueError("Unsupported chart type.")
+
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+    return {
+        "filename": file.filename,
+        "chart": chart
+    }
